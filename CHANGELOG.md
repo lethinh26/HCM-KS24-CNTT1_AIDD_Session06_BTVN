@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 — 2026-12-23
+
+- Từ chối nội dung chỉ có khoảng trắng, bổ sung quy ước và kiểm thử hồi quy.
+- Thêm bảng so sánh 12 quyết định và bốn ảnh chụp hai lượt.
+
 ## 0.1.0 — 2026-12-23
 
 - Thêm màn Phòng họp xem giờ bận theo ngày và mở form với phòng, ngày đã chọn.

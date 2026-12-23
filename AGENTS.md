@@ -8,7 +8,7 @@
 4. Hai danh sách dùng thẻ trắng viền mảnh, bo góc trên nền nhạt, tối đa ba cột trên máy tính và một cột ở điện thoại, không dùng bảng.
 5. **Phòng họp** cho chọn ngày; mỗi thẻ có tên, sức chứa và mọi khoảng giờ đã đặt của ngày đó (kể cả người khác), hoặc “Còn trống cả ngày”.
 6. **Đặt phòng này** mở form với đúng phòng và ngày vừa chọn.
-7. **Lịch của tôi** chỉ hiện lịch của Nam, không đăng nhập; thẻ có nội dung, phòng, ngày, giờ và nhãn “Đã đặt” xanh hoặc “Đã hủy” xám.
+7. **Lịch của tôi** chỉ hiện lịch của Nam, không đăng nhập; không nhận nội dung trống hoặc chỉ có khoảng trắng; thẻ có nội dung, phòng, ngày, giờ và nhãn “Đã đặt” xanh hoặc “Đã hủy” xám.
 8. Hỏi xác nhận trước khi hủy; từ chối thì lịch không đổi.
 9. Hủy chỉ đổi trạng thái, không xóa: sau tải lại vẫn thấy thẻ “Đã hủy”, không còn nút hủy và đặt lại được khung giờ đó.
 10. Thông báo thành công, lỗi và câu hỏi xác nhận dùng tiếng Việt.

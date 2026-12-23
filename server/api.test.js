@@ -33,3 +33,13 @@ test('Hủy giữ lịch sử và giải phóng giờ đặt, không được h�
   assert.deepEqual((await get('slots?date=2026-12-14')).map(s => s.room_id), [2]);
   assert.equal((await book()).status, 201);
 });
+
+const booking = {roomId: 1, owner: 'Nam', title: 'Họp', date: '2026-12-16', startTime: '09:00', endTime: '10:00'};
+const post = body => api('bookings', {method: 'POST', body});
+
+test('Không tạo lịch nếu Nội dung chỉ có ba dấu cách', async () => {
+  const response = await post(JSON.stringify({...booking, title: '   '}));
+  assert.equal(response.status, 400);
+  assert.equal((await response.json()).error, 'Vui lòng nhập nội dung đặt phòng');
+  assert.deepEqual(await get('slots?date=2026-12-16'), []);
+});

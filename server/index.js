@@ -32,7 +32,10 @@ export const server = createServer(async (request, response) => {
     let raw = '';
     for await (const chunk of request) raw += chunk;
     const {roomId, owner, title, date, startTime, endTime} = JSON.parse(raw);
-    if (!roomId || !owner || !title || !date || !startTime || !endTime || endTime <= startTime) {
+    if (typeof title !== 'string' || !title.trim()) {
+      return send(response, 400, {error: 'Vui lòng nhập nội dung đặt phòng'});
+    }
+    if (!roomId || !owner || !date || !startTime || !endTime || endTime <= startTime) {
       return send(response, 400, {error: 'Thông tin chưa hợp lệ'});
     }
     const clash = db
