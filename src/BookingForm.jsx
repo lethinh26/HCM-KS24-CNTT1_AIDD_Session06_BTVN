@@ -1,34 +1,49 @@
-import {useEffect, useState} from 'react';
+import {useState} from 'react';
 
-const empty = {roomId: '1', owner: 'Nam', title: '', date: '2026-12-16', startTime: '09:00', endTime: '10:00'};
+export async function request(url, options) {
+  let response, result;
+  try {
+    response = await fetch(url, options);
+    result = await response.json();
+  } catch {
+    throw new Error('Không thể kết nối với máy chủ');
+  }
+  if (!response.ok) throw new Error(result.error || 'Không thể xử lý yêu cầu');
+  return result;
+}
 
-export default function BookingForm() {
-  const [rooms, setRooms] = useState([]);
-  const [form, setForm] = useState(empty);
+export const formatDate = date => date.split('-').reverse().join('/');
+
+export function DateField({value, onChange}) {
+  return <label className="date">Ngày: {formatDate(value)}
+    <input type="date" aria-label="Ngày" value={value} onChange={onChange} />
+  </label>;
+}
+
+export default function BookingForm({rooms, selection}) {
+  const [form, setForm] = useState({roomId: rooms[0].id, owner: 'Nam', title: '', date: '2026-12-16', startTime: '09:00', endTime: '10:00', ...selection});
   const [message, setMessage] = useState('');
+  const field = name => ({value: form[name], onChange: event => setForm({...form, [name]: event.target.value})});
 
-  useEffect(() => {
-    fetch('/api/rooms').then((response) => response.json()).then(setRooms);
-  }, []);
-
-  const field = (name) => ({value: form[name], onChange: (event) => setForm({...form, [name]: event.target.value})});
-
-  const submit = async (event) => {
+  const submit = async event => {
     event.preventDefault();
-    const response = await fetch('/api/bookings', {method: 'POST', body: JSON.stringify(form)});
-    const result = await response.json();
-    setMessage(response.ok ? 'Đã đặt phòng' : result.error);
+    try {
+      await request('/api/bookings', {method: 'POST', body: JSON.stringify(form)});
+      setMessage('Đã đặt phòng');
+    } catch (error) {
+      setMessage(error.message);
+    }
   };
 
   return (
     <form onSubmit={submit}>
-      <label>Phòng <select {...field('roomId')}>{rooms.map((room) => <option key={room.id} value={room.id}>{room.name}</option>)}</select></label>
+      <label>Phòng <select {...field('roomId')}>{rooms.map(room => <option key={room.id} value={room.id}>{room.name}</option>)}</select></label>
       <label>Nội dung <input {...field('title')} /></label>
-      <label>Ngày <input type="date" {...field('date')} /></label>
+      <DateField {...field('date')} />
       <label>Từ <input type="time" {...field('startTime')} /></label>
       <label>Đến <input type="time" {...field('endTime')} /></label>
       <button>Đặt phòng</button>
-      <p>{message}</p>
+      <p role="status">{message}</p>
     </form>
   );
 }
